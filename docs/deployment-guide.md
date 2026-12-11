@@ -96,8 +96,8 @@ Hyprland IPC also selects the default, so app detection cannot disable typing.
 
 ```bash
 go build -o gokey .
+pkill -x gokey   # stop first: cp onto a running binary fails with "Text file busy"
 cp ./gokey ~/.local/bin/gokey
-pkill -x gokey
 hyprctl dispatch 'hl.dsp.exec_cmd("systemd-cat --identifier=gokey ~/.local/bin/gokey")'
 ```
 
