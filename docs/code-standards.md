@@ -87,8 +87,8 @@ history.
 
 - **Keep injection strategies behind `apply()`.** The default fake-Backspace path
   is the universal fallback. A surrounding-text path may run only after validating
-  snapshot freshness, serial equality, no selection, cursor bounds, and exact UTF-8
-  suffix bytes; deletion and insertion are then queued before one `Commit(serial)`.
+  snapshot freshness, serial equality, no selection, cursor bounds, and that the
+  whole composing word sits immediately before the cursor; deletion and insertion are then queued before one `Commit(serial)`.
 - **Gate all Vietnamese-relevant handling on `a.active`.** Any new key
   handling added to `onKey` must still forward raw keys when `!a.active`
   (launchers, overlays) — this is the difference between an IME that plays

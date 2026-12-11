@@ -71,6 +71,7 @@ func TestSurroundingDeleteBytesRefusesUnsafeState(t *testing.T) {
 		{name: "stale serial", oldWord: "việt", deleteRunes: 1, surrounding: "before việt", cursor: baseCursor, anchor: baseCursor, snapshotSerial: 1, currentSerial: 2, valid: true},
 		{name: "selection", oldWord: "việt", deleteRunes: 1, surrounding: "before việt", cursor: baseCursor, anchor: baseCursor - 1, snapshotSerial: 2, currentSerial: 2, valid: true},
 		{name: "suffix mismatch", oldWord: "việt", deleteRunes: 2, surrounding: "before viet", cursor: len("before viet"), anchor: len("before viet"), snapshotSerial: 2, currentSerial: 2, valid: true},
+		{name: "stale snapshot matches only deleted suffix", oldWord: "đo", deleteRunes: 1, surrounding: "app do", cursor: len("app do"), anchor: len("app do"), snapshotSerial: 2, currentSerial: 2, valid: true},
 		{name: "cursor outside", oldWord: "việt", deleteRunes: 1, surrounding: "việt", cursor: len("việt") + 1, anchor: len("việt") + 1, snapshotSerial: 2, currentSerial: 2, valid: true},
 		{name: "too many runes", oldWord: "việt", deleteRunes: 5, surrounding: "việt", cursor: len("việt"), anchor: len("việt"), snapshotSerial: 2, currentSerial: 2, valid: true},
 		{name: "zero runes", oldWord: "việt", deleteRunes: 0, surrounding: "việt", cursor: len("việt"), anchor: len("việt"), snapshotSerial: 2, currentSerial: 2, valid: true},

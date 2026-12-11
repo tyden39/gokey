@@ -35,8 +35,9 @@ Toggle Vietnamese with **Ctrl+Shift**.
 - **Live typing chooses one of two named strategies in `apply`.** The default
   `virtual-backspace-commit` works in terminals. Chromium is configured for
   `surrounding-delete-commit`, but that path is allowed only when the snapshot is
-  valid, clean, selection-free, on the current serial, and the exact UTF-8 suffix is
-  still immediately before the cursor. Any failed check falls back for that key.
+  valid, clean, selection-free, on the current serial, and the whole composing word
+  is still immediately before the cursor (Chromium's snapshot can lag one edit, so a
+  suffix-only match is not enough). Any failed check falls back for that key.
 - **Active-app identity is cached, not polled per key.** On input-method activation,
   `internal/hyprland` queries `j/activewindow` with a 100 ms deadline and caches
   `initialClass` (falling back to `class`) until deactivation. IPC or config failure

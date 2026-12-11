@@ -108,8 +108,9 @@ Inside the process, key handling is split into two layers:
    active-window identity.
 5. `virtual-backspace-commit` sends one synthetic Backspace per rune, then
    commits the replacement suffix. `surrounding-delete-commit` converts the
-   old rune suffix to its exact UTF-8 byte length, validates it against the
-   current surrounding-text snapshot, queues deletion plus insertion, and
+   old rune suffix to its exact UTF-8 byte length, requires the whole
+   composing word immediately before the cursor in the current
+   surrounding-text snapshot (Chromium's snapshot can lag one edit behind), queues deletion plus insertion, and
    calls `Commit(serial)` once. A failed validation immediately uses the
    virtual-Backspace path for that key.
 

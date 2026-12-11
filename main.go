@@ -572,15 +572,17 @@ func surroundingDeleteBytes(
 	if deleteRunes > len(runes) {
 		return 0, false
 	}
-	deletedSuffix := string(runes[len(runes)-deleteRunes:])
-	deleteBytes := len(deletedSuffix)
-	if cursor < deleteBytes || cursor > len(surrounding) {
+	// Require the whole composed word before the cursor, not just the part
+	// being deleted. Chromium's snapshot can lag one edit behind (e.g. "do|"
+	// after "đo" was committed); a suffix-only check accepts that stale state
+	// and the delete is lost, turning "dodo" into "đoô".
+	if cursor < len(oldWord) || cursor > len(surrounding) {
 		return 0, false
 	}
-	if surrounding[cursor-deleteBytes:cursor] != deletedSuffix {
+	if surrounding[cursor-len(oldWord):cursor] != oldWord {
 		return 0, false
 	}
-	return uint32(deleteBytes), true
+	return uint32(len(string(runes[len(runes)-deleteRunes:]))), true
 }
 
 // endWord finishes the current word. Text is already committed live, so this

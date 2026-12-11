@@ -217,7 +217,7 @@ still verified with the manual smoke test in the deployment guide.
 | `TestBackspace` | One in-word Backspace shortens `việt` to `việ` |
 | `TestResetEndsWord` | `Reset()` clears `Empty()`; a subsequent Backspace reports `handled == false` |
 | `TestSurroundingDeleteBytes` | Converts a deleted multibyte rune suffix to the exact UTF-8 byte count |
-| `TestSurroundingDeleteBytesRefusesUnsafeState` | Rejects invalid/dirty snapshots, stale serials, selections, bad cursors, suffix mismatches, and invalid rune counts |
+| `TestSurroundingDeleteBytesRefusesUnsafeState` | Rejects invalid/dirty snapshots, stale serials, selections, bad cursors, composing-word mismatches (including a stale snapshot matching only the deleted suffix), and invalid rune counts |
 | `TestLoadAndStrategyFor` | Loads Chromium mapping and makes unknown apps/values use the default |
 | `TestQueryActiveWindow` | Sends the Hyprland IPC request and parses cached window identity/metadata |
 
